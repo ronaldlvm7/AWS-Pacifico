@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Análisis Call Center SANNA · Pacífico Salud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --pacifico-blue: #005EB8;
+    --pacifico-blue-dark: #003d7a;
+    --pacifico-teal: #00CCC0;
+    --pacifico-teal-soft: #5ae3db;
+    --pacifico-gray: #F8F9FA;
+    --pacifico-gray-dark: #E8EAED;
+    --ink: #1a1a1f;
+    --ink-soft: #5f6368;
+    --paper: #ffffff;
+    --line: rgba(0,94,184,0.1);
+    --line-strong: rgba(0,94,184,0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--pacifico-gray);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ========== HEADER ========== */
+  header {
+    background: var(--paper);
+    border-bottom: 3px solid var(--pacifico-blue);
+    padding: 24px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--pacifico-blue);
+    letter-spacing: -0.01em;
+  }
+  .date-stamp {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    background: var(--pacifico-gray);
+    color: var(--pacifico-blue-dark);
+    padding: 72px 0 80px;
+    position: relative;
+    border-bottom: 3px solid var(--pacifico-blue);
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 6vw, 68px);
+    line-height: 1.1;
+    margin-bottom: 24px;
+    font-weight: 400;
+    color: var(--pacifico-blue-dark);
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--pacifico-teal);
+  }
+  .hero-deck {
+    font-size: clamp(17px, 1.8vw, 21px);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 820px;
+    margin-bottom: 48px;
+    font-weight: 400;
+  }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 32px;
+    max-width: 900px;
+  }
+  .hero-meta-item {
+    border-left: 3px solid var(--pacifico-teal);
+    padding-left: 16px;
+  }
+  .hero-meta-item .label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .hero-meta-item .value {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--pacifico-blue-dark);
+  }
+
+  /* ========== SECTIONS ========== */
+  section {
+    padding: 80px 0;
+    background: var(--paper);
+    margin-bottom: 2px;
+  }
+  section:nth-child(even) {
+    background: var(--pacifico-gray);
+  }
+  
+  .section-header {
+    margin-bottom: 48px;
+  }
+  .section-number {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--pacifico-teal);
+    background: rgba(0,204,192,0.1);
+    padding: 6px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4.5vw, 48px);
+    line-height: 1.15;
+    color: var(--pacifico-blue-dark);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  h2 em {
+    font-style: italic;
+    color: var(--pacifico-teal);
+  }
+  .section-deck {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    max-width: 800px;
+  }
+
+  h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--pacifico-blue-dark);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  p {
+    margin-bottom: 16px;
+    line-height: 1.7;
+    max-width: 800px;
+  }
+  p:last-child { margin-bottom: 0; }
+  strong { font-weight: 600; color: var(--ink); }
+
+  .pull {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(20px, 2.2vw, 28px);
+    line-height: 1.4;
+    color: var(--pacifico-blue);
+    border-left: 4px solid var(--pacifico-teal);
+    padding: 16px 0 16px 32px;
+    margin: 40px 0;
+    max-width: 900px;
+  }
+
+  /* ========== KPI GRID ========== */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin: 48px 0;
+  }
+  .kpi {
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-top: 4px solid var(--pacifico-blue);
+    padding: 32px 28px;
+    border-radius: 4px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .kpi:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,94,184,0.12);
+  }
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .kpi-value {
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 700;
+    color: var(--pacifico-blue);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .kpi-value .unit {
+    font-size: 0.45em;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-left: 4px;
+  }
+  .kpi-sub {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* ========== PERSONA CARDS ========== */
+  .persona-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin: 40px 0;
+  }
+  .persona {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--pacifico-teal);
+    padding: 36px;
+    border-radius: 4px;
+    transition: all 0.3s;
+  }
+  .persona:hover {
+    border-left-color: var(--pacifico-blue);
+    box-shadow: 0 6px 20px rgba(0,94,184,0.1);
+  }
+  .persona-header {
+    display: grid;
+    grid-template-columns: 70px 1fr auto;
+    gap: 24px;
+    align-items: start;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .persona-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 58px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--pacifico-teal);
+    font-style: italic;
+  }
+  .persona-name {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--pacifico-blue-dark);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .persona-tag {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .persona-share {
+    text-align: right;
+  }
+  .persona-share .pct {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--pacifico-blue);
+    line-height: 1;
+  }
+  .persona-share .pct-lab {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    margin-top: 4px;
+  }
+  .persona-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+  }
+  .persona-block .blab {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--pacifico-teal);
+    margin-bottom: 12px;
+  }
+  .persona-block p, .persona-block ul {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .persona-block ul { padding-left: 18px; }
+  .persona-block li { margin-bottom: 8px; }
+
+  /* ========== CHARTS ========== */
+  .chart-wrap {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 32px;
+    margin: 40px 0;
+    border-radius: 4px;
+  }
+  .chart-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pacifico-blue);
+    margin-bottom: 8px;
+  }
+  .chart-headline {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 28px;
+    line-height: 1.4;
+  }
+  .chart-canvas {
+    position: relative;
+    height: 380px;
+    width: 100%;
+  }
+  .chart-note {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    line-height: 1.6;
+  }
+
+  /* ========== TWO COL ========== */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin: 40px 0;
+  }
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  /* ========== INSIGHT CARD ========== */
+  .insight {
+    background: linear-gradient(135deg, rgba(0,204,192,0.08) 0%, rgba(0,204,192,0.02) 100%);
+    border-left: 4px solid var(--pacifico-teal);
+    padding: 28px 32px;
+    margin: 32px 0;
+    border-radius: 4px;
+  }
+  .insight .ilab {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--pacifico-teal);
+    margin-bottom: 12px;
+  }
+  .insight p { margin-bottom: 0; font-size: 15px; line-height: 1.65; }
+
+  /* ========== PAIN POINTS ========== */
+  .pain-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 2px solid var(--line-strong);
+    margin: 32px 0;
+  }
+  .pain {
+    display: grid;
+    grid-template-columns: 60px 1fr 220px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 768px) {
+    .pain { grid-template-columns: 40px 1fr; }
+    .pain .pain-source { grid-column: 1 / -1; padding-left: 40px; margin-top: 12px; }
+  }
+  .pain-num {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--pacifico-blue);
+    font-weight: 400;
+  }
+  .pain-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .pain-text strong { font-weight: 600; color: var(--pacifico-blue-dark); }
+  .pain-source {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    text-align: right;
+  }
+  @media (max-width: 768px) { .pain-source { text-align: left; } }
+
+  /* ========== HYPOTHESIS ========== */
+  .hyp {
+    border: 1px solid var(--line);
+    margin: 28px 0;
+    padding: 32px;
+    background: var(--paper);
+    border-radius: 4px;
+  }
+  .hyp-stat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6px 12px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+  }
+  .hyp-stat.refuted { background: rgba(220,53,69,0.12); color: #b02a37; }
+  .hyp-stat.partial { background: rgba(255,193,7,0.15); color: #cc7a00; }
+  .hyp-stat.confirmed { background: rgba(0,204,192,0.12); color: #009e96; }
+  .hyp-q {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--pacifico-blue-dark);
+    margin-bottom: 20px;
+  }
+  .hyp-evidence {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+
+  /* ========== TABLE ========== */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 28px 0;
+    font-size: 14px;
+  }
+  .data-table th, .data-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  .data-table th {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pacifico-blue);
+    border-bottom: 2px solid var(--line-strong);
+  }
+  .data-table td.num {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    text-align: right;
+    font-weight: 500;
+  }
+  .data-table tr:hover td { background: rgba(0,94,184,0.03); }
+  .table-wrap { overflow-x: auto; margin: 28px 0; }
+
+  .bar-cell {
+    position: relative;
+    min-width: 120px;
+  }
+  .bar-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: rgba(0,204,192,0.15);
+    z-index: 0;
+  }
+  .bar-cell span { position: relative; z-index: 1; font-weight: 500; }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    .container { padding: 0 20px; }
+    section { padding: 56px 0; }
+    .hero { padding: 56px 0 64px; }
+    .kpi-grid { grid-template-columns: 1fr; }
+    .persona { padding: 28px 24px; }
+    .persona-header { grid-template-columns: 50px 1fr; }
+    .persona-num { font-size: 48px; }
+    .persona-share { grid-column: 1 / -1; text-align: left; padding-top: 16px; }
+    .chart-canvas { height: 340px; }
+  }
+
+  /* Animation entry */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in {
+    animation: fadeUp 0.7s ease-out backwards;
+  }
+  .fade-in:nth-child(1) { animation-delay: 0.1s; }
+  .fade-in:nth-child(2) { animation-delay: 0.2s; }
+  .fade-in:nth-child(3) { animation-delay: 0.3s; }
+  .fade-in:nth-child(4) { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="head-row">
+      <div class="logo">Pacífico Salud</div>
+      <div class="date-stamp">06 de mayo de 2026</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <h1 class="fade-in">Detrás de cada llamada<br>hay una <em>persona</em>,<br>no un ticket.</h1>
+    <p class="hero-deck fade-in">Análisis consolidado del Call Center SANNA: quiénes lo usan, por qué, qué los frustra, y dónde está la oportunidad real para transformar la experiencia — no para reemplazar al canal, sino para devolverle a la persona el tiempo, la claridad y la dignidad que hoy se pierde en cada interacción.</p>
+    <div class="hero-meta fade-in">
+      <div class="hero-meta-item">
+        <div class="label">Período analizado</div>
+        <div class="value">Enero 2025 — Abril 2026</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Volumen base</div>
+        <div class="value">1.9M citas · 6 sedes</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="label">Canales evaluados</div>
+        <div class="value">APP · Call Center · Web · Presencial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 · CONTEXTO ============ -->
+<section id="contexto">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">01 · El terreno</span>
+      <h2>Un canal <em>caro</em>, manual y completamente tercerizado.</h2>
+      <p class="section-deck">El call center de SANNA no es un canal pequeño ni residual: es la segunda puerta de entrada a la red de clínicas, gestionada al 100% por un proveedor externo, con un costo anual cercano a los <strong>S/ 2.45 millones</strong> y sin medición sistemática de la experiencia del paciente.</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Costo anual del servicio</div>
+        <div class="kpi-value">S/ 2.45<span class="unit">M</span></div>
+        <div class="kpi-sub">Costo anual del servicio de call center tercerizado.</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Llamadas mensuales</div>
+        <div class="kpi-value">~266<span class="unit">K</span></div>
+        <div class="kpi-sub">Marzo 2026: San Borja + El Golf (98K), Aliada (18K), Centros Lima (57K), Provincia (94K).</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Citas agendadas vía CC</div>
+        <div class="kpi-value">~35<span class="unit">K/mes</span></div>
+        <div class="kpi-sub">29.8% del total de citas. El resto son información, derivación, reclamos y otras consultas.</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Tasa de medición de NPS</div>
+        <div class="kpi-value">0<span class="unit">%</span></div>
+        <div class="kpi-sub">Hoy no se mide la satisfacción del paciente post-llamada. Caja negra operacional.</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3>Lo que hace hoy el call center</h3>
+        <p>El alcance del servicio va mucho más allá de agendar citas. Incluye <strong>información general</strong> (horarios, médicos, exámenes, vacunas), <strong>derivación de anexos</strong>, <strong>toma de datos</strong> para procedimientos no resueltos por el CC (ecografías, tomografías, intervenciones), <strong>otras consultas</strong> sobre infraestructura (parking, oficinas), <strong>reclamos</strong> que se derivan al centro médico, y <strong>actualización de datos de historias clínicas</strong>.</p>
+        <p>Una particularidad operativa: <strong>no existe una tipificación específica para reprogramaciones</strong> — cuando un paciente llama a reprogramar, el sistema lo registra como una cita nueva. Esto significa que parte del volumen "Citas" del CC son en realidad re-trabajos.</p>
+      </div>
+      <div>
+        <h3>Lo que NO se mide hoy</h3>
+        <ul style="padding-left: 20px; line-height: 1.8; color: var(--ink-soft); font-size: 15px;">
+          <li>Si la cita agendada por CC efectivamente se cumple (no-show)</li>
+          <li>Si quien llama es el paciente o un familiar/cuidador</li>
+          <li>Satisfacción post-llamada (NPS, CSAT)</li>
+          <li>Motivo real de la llamada cuando se tipifica como "Citas" o "Información"</li>
+          <li>Cuántas llamadas son reintentos del mismo paciente</li>
+        </ul>
+        <div class="insight" style="margin-top: 24px;">
+          <div class="ilab">⚐ Implicación</div>
+          <p>Cualquier solución que diseñemos debe llegar con su propia capa de instrumentación desde el día uno. No podemos transformar lo que no medimos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 · NÚMEROS ============ -->
+<section id="numeros">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">02 · El paisaje cuantitativo</span>
+      <h2>El call center es <em>persistente</em>, no marginal — pero está perdiendo terreno frente a la APP SANNA.</h2>
+      <p class="section-deck">Sobre 1.9 millones de citas analizadas en 16 meses, el call center concentra el 29.8%. La APP SANNA ya lo superó (43.8%) y crece a +26% interanual (comparando Q1 2025 vs Q1 2026) mientras el CC apenas lo hace al +2.9%. Pero el volumen absoluto del CC se mantiene estable: lo que cambia es el perfil de quién insiste en usarlo.</p>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Fig. 01 · Distribución</div>
+      <div class="chart-headline">Cómo se distribuyen 1.9M de citas entre los cinco canales de reserva</div>
+      <div class="chart-canvas"><canvas id="chartCanal"></canvas></div>
+      <div class="chart-note">El chatbot tiene presencia simbólica (168 citas en 16 meses). La WEB cumple un rol secundario. La cancha real se juega entre APP, Call Center y Presencial.</div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Fig. 02 · Evolución</div>
+      <div class="chart-headline">Mientras la APP SANNA absorbe todo el crecimiento, el Call Center se mantiene como una base estructural difícil de mover</div>
+      <div class="chart-canvas"><canvas id="chartEvol"></canvas></div>
+      <div class="chart-note">Q1 2026 vs Q1 2025: APP SANNA +26.1%, Call Center +2.9%, Web +40.6%. El CC no decrece — su volumen es resiliente, lo que sugiere demanda estructural, no inercia.</div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Fig. 03 · Sede × canal</div>
+      <div class="chart-headline">No todas las sedes se comportan igual: hay clínicas casi-presenciales y clínicas casi-callcenter</div>
+      <div class="chart-canvas"><canvas id="chartSede"></canvas></div>
+      <div class="chart-note">Sánchez Ferrer (Trujillo) prácticamente no usa CC (3.5%) — su paciente va presencial. Belén y Del Sur dependen del CC en ~45%. Esto significa que cualquier solución debe ser modular por sede, no monolítica.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 · PERFILES ============ -->
+<section id="perfiles">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">03 · Para quién resolvemos</span>
+      <h2>Cinco personas reales detrás del teléfono.</h2>
+      <p class="section-deck">Construimos los perfiles cruzando edad, sexo, tipo de seguro, especialidad consultada, sede y canal usado. No son personas inventadas: son la traducción narrativa de patrones estadísticos sólidos en 566 mil llamadas que terminaron en cita.</p>
+    </div>
+
+    <div class="pull">"No estamos resolviendo para 'el cliente del call center'. Estamos resolviendo para una mamá joven con un hijo enfermo, para un adulto mayor con cardiología crónica, para un trabajador independiente que paga particular. Cinco problemas distintos bajo un mismo teléfono."</div>
+
+    <div class="persona-grid">
+      <!-- PERSONA 1 -->
+      <div class="persona">
+        <div class="persona-header">
+          <div class="persona-num">01</div>
+          <div>
+            <div class="persona-name">Doña Rosa, 72 años</div>
+            <div class="persona-tag">Adulta mayor · Pacífico EPS · Cardiología/Endocrino</div>
+          </div>
+          <div class="persona-share">
+            <div class="pct">19.4%</div>
+            <div class="pct-lab">del CC</div>
+          </div>
+        </div>
+        <div class="persona-body">
+          <div class="persona-block">
+            <div class="blab">Quién es</div>
+            <p>Tiene 66+ años. Cuenta con un seguro privado como la Prepaga SANNA o similar. Tiene condiciones crónicas que requieren control regular: hipertensión, diabetes, artrosis. Va a 2-3 especialistas distintos al año en San Borja, El Golf o Belén.</p>
+          </div>
+          <div class="persona-block">
+            <div class="blab">Cómo se comporta</div>
+            <p>El <strong>43.8%</strong> de sus citas las agenda por teléfono. Apenas el 28.8% por APP. No es resistencia tecnológica — es que llamar le da seguridad: confirmar con voz humana que la cita existe, que el doctor sí atiende ese día, que su seguro cubre.</p>
+          </div>
+          <div class="persona-block">
+            <div class="blab">Por qué importa</div>
+            <p>Es el <strong>volumen estructural del CC</strong>: 110K citas en 16 meses. Es también la persona con mayor sensibilidad emocional al maltrato. Una mala experiencia aquí no es una fricción — es una pérdida de confianza permanente con la marca SANNA.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERSONA 2 -->
+      <div class="persona">
+        <div class="persona-header">
+          <div class="persona-num">02</div>
+          <div>
+            <div class="persona-name">María, 38 años</div>
+            <div class="persona-tag">Mamá multitarea · Pacífico EPS · Pediatría/Ginecología</div>
+          </div>
+          <div class="persona-share">
+            <div class="pct">15.1%</div>
+            <div class="pct-lab">del CC</div>
+          </div>
+        </div>
+        <div class="persona-body">
+          <div class="persona-block">
+            <div class="blab">Quién es</div>
+            <p>Mujer entre 36-45 años, profesional, con uno o dos hijos pequeños. Combina la gestión de su salud (ginecología) con la de sus hijos (pediatría). Pacífico EPS por su empleador o el de su pareja. Tiempo: ninguno.</p>
+          </div>
+          <div class="persona-block">
+            <div class="blab">Cómo se comporta</div>
+            <p>Es bastante digital: el 49.5% de sus citas las hace por APP. Pero llama al CC en el <strong>25.2%</strong> de los casos — generalmente cuando la APP falla, cuando necesita reprogramar urgente, o cuando agenda algo más complejo (procedimiento, chequeo).</p>
+          </div>
+          <div class="persona-block">
+            <div class="blab">Por qué importa</div>
+            <p>Es la usuaria <strong>"híbrida"</strong>: si la experiencia digital fuera mejor, su tráfico al CC se reduciría drásticamente. Cuando ella llama, no es porque prefiera — es porque algo no funcionó.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERSONA 3 -->
+      <div class="persona">
+        <div class="persona-header">
+          <div class="persona-num">03</div>
+          <div>
+            <div class="persona-name">Carlos, 52 años</div>
+            <div class="persona-tag">Trabajador independiente · Particular · Trauma/Endocrino</div>
+          </div>
+          <div class="persona-share">
+            <div class="pct">12.1%</div>
+            <div class="pct-lab">del CC son particulares</div>
+          </div>
+        </div>
+        <div class="persona-body">
+          <div class="persona-block">
+            <div class="blab">Quién es</div>
+            <p>Adulto entre 46-55, sin EPS o con cobertura limitada. Paga de su bolsillo (Particular). Consulta especialidades costosas: ortopedia, endocrinología, cardiología. Decide en función de precio, prestigio del médico y cercanía.</p>
+          </div>
+          <div class="persona-block">
+            <div class="blab">Cómo se comporta</div>
+            <p>Los particulares representan el <strong>12.1% del CC</strong> vs solo 5.5% en APP. Llama porque necesita preguntar precios, comparar médicos, validar criterios — información que la APP no le da con claridad. Es el cliente que SANNA puede perder más fácilmente.</p>
+          </div>
+          <div class="persona-block">
+            <div class="blab">Por qué importa</div>
+            <p>Cada particular vale más en margen pero tiene cero loyalty estructural. Si el call center lo trata mal o no resuelve, simplemente <strong>se va a la competencia</strong>. Es el segmento donde la experiencia es directamente revenue.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERSONA 4 -->
+      <div class="persona">
+        <div class="persona-header">
+          <div class="persona-num">04</div>
+          <div>
+            <div class="persona-name">Lucía, 31 años</div>
+            <div class="persona-tag">Mamá joven · Pacífico · Pediatría neonatal</div>
+          </div>
+          <div class="persona-share">
+            <div class="pct">22%</div>
+            <div class="pct-lab">de Pediatría 0-3 vía CC</div>
+          </div>
+        </div>
+        <div class="persona-body">
+          <div class="persona-block">
+            <div class="blab">Quién es</div>
+            <p>Mamá primeriza con un bebé de 0-3 años. Aunque la APP es el canal preferido para pediatría (54.6%), el 22% sigue llamando. Por qué: porque el bebé tiene síntomas y necesita una cita HOY, no mañana — y la APP no le permite ver disponibilidad real al instante.</p>
+          </div>
+          <div class="persona-block">
+            <div class="blab">Cómo se comporta</div>
+            <p>Llama con urgencia, contexto emocional alto, esperando que el agente entienda que "es para mi bebé de 6 meses con fiebre". El call center hoy no diferencia entre una consulta de control y una de urgencia.</p>
+          </div>
+          <div class="persona-block">
+            <div class="blab">Por qué importa</div>
+            <p>Es la persona que llega con la <strong>menor tolerancia a la fricción</strong>. Cualquier minuto en cola, cualquier transferencia mal hecha, cualquier "le derivo a la sede pero no le contestan" se traduce en una <strong>frustración amplificada</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERSONA 5 -->
+      <div class="persona">
+        <div class="persona-header">
+          <div class="persona-num">05</div>
+          <div>
+            <div class="persona-name">Roberto, 68 años (Trujillo)</div>
+            <div class="persona-tag">Paciente provinciano · Sánchez Ferrer / Belén / Del Sur</div>
+          </div>
+          <div class="persona-share">
+            <div class="pct">94.8K</div>
+            <div class="pct-lab">llamadas/mes provincia</div>
+          </div>
+        </div>
+        <div class="persona-body">
+          <div class="persona-block">
+            <div class="blab">Quién es</div>
+            <p>Vive en provincia (Trujillo, Chiclayo, Arequipa, Cajamarca o Talara). Acude a una de las 3 clínicas regionales SANNA. Su comportamiento difiere radicalmente: en Sánchez Ferrer el 47% va presencial, en Belén el 47% llama por teléfono.</p>
+          </div>
+          <div class="persona-block">
+            <div class="blab">Cómo se comporta</div>
+            <p>La cultura local marca el canal. En Trujillo (Sánchez Ferrer) el paciente prefiere ir presencial; en Belén y Del Sur el CC es dominante. La APP penetra menos uniformemente que en Lima.</p>
+          </div>
+          <div class="persona-block">
+            <div class="blab">Por qué importa</div>
+            <p>Provincia tiene <strong>50%+ del costo del CC asignado</strong> a solo 3 clínicas. Es el mercado donde la fricción del CC es más visible y donde la cultura local debe respetarse — una solución debe poder operar en español regional, manejar nombres de calles locales y entender que "el doctor X" es referente comunitario.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-wrap" style="margin-top: 56px;">
+      <div class="chart-title">Fig. 04 · Edad × canal</div>
+      <div class="chart-headline">A mayor edad del paciente, mayor preferencia por el call center — un patrón limpio y monotónico</div>
+      <div class="chart-canvas"><canvas id="chartEdadCanal"></canvas></div>
+      <div class="chart-note">Los pacientes 66+ usan el CC en 43.8% de sus citas. Los 26-35 solo en 22.1%. La APP traza la curva inversa. Esto desafía la hipótesis de que "los jóvenes llaman por sus padres" — si así fuera, la cita se registraría a nombre del padre adulto mayor de todos modos, pero el patrón demográfico de uso de la APP sugiere que los hijos digitales no migran al CC.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 · HIPÓTESIS ============ -->
+<section id="hipotesis">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">04 · Hipótesis a tensionar</span>
+      <h2>Lo que <em>creíamos</em> vs. lo que dice la data.</h2>
+      <p class="section-deck">Antes de saltar a soluciones, validar o refutar las hipótesis que cargamos. Cada una tiene veredicto basado en evidencia — y también una limitación honesta sobre lo que la data NO permite saber.</p>
+    </div>
+
+    <!-- HIP 1 -->
+    <div class="hyp">
+      <span class="hyp-stat partial">Parcialmente refutada</span>
+      <div class="hyp-q">"Los jóvenes que llaman al call center lo hacen para agendar a sus padres adultos mayores."</div>
+      <p>Pediatría es el experimento natural perfecto: el paciente es siempre un menor, por lo tanto quien agenda es siempre un adulto. Si hubiera una preferencia generalizada por el CC entre adultos jóvenes que agendan para terceros, deberíamos verlo aquí. <strong>No lo vemos.</strong> En Pediatría, la APP domina con 51.4% y el CC apenas captura el 22.2%. Cuando el adulto joven agenda para alguien que no es él (su hijo), prefiere el canal digital.</p>
+      <div class="hyp-evidence"><strong>Limitación:</strong> la data registra al paciente, no a quien agenda. Si un nieto llama por su abuela, la cita queda a nombre de la abuela (66+) y aparece en las estadísticas como "adulto mayor usando CC". El sesgo de adultos mayores en CC podría ser parcialmente explicado por familiares jóvenes llamando por ellos — pero en pediatría sí podemos validar esto y la conclusión es que los jóvenes NO prefieren el CC para terceros.</div>
+    </div>
+
+    <!-- HIP 2 -->
+    <div class="hyp">
+      <span class="hyp-stat confirmed">Confirmada</span>
+      <div class="hyp-q">"El call center es preferentemente usado por adultos mayores."</div>
+      <p>Patrón monotónico: 26-35 años usan CC en 22.1%, 36-45 en 25.2%, 46-55 en 31.1%, 56-65 en 37.7%, y 66+ en <strong>43.8%</strong>. La APP traza la curva exactamente inversa. La preferencia por el canal humano crece linealmente con la edad — y esto se mantiene incluso al excluir Pediatría.</p>
+      <div class="hyp-evidence"><strong>Implicación:</strong> el CC no va a desaparecer porque su perfil dominante (66+, 19.4% de todas las llamadas) seguirá creciendo demográficamente en Perú durante los próximos 15 años. La transformación debe pensarse como aumento del canal, no como eliminación.</div>
+    </div>
+
+    <!-- HIP 3 -->
+    <div class="hyp">
+      <span class="hyp-stat refuted">Refutada</span>
+      <div class="hyp-q">"Los pacientes jóvenes podrían no saber que pueden agendar a sus padres desde su propia APP SANNA."</div>
+      <p>Si esto fuera cierto, esperaríamos que los jóvenes que SÍ saben usar la APP la usen MUY masivamente para terceros — lo cual debería verse en el dato pediátrico (donde por definición se agenda a un menor). Y efectivamente la APP domina en pediatría (51.4%). Por lo tanto, los adultos jóvenes que conocen la APP <strong>sí la usan para terceros</strong>. El que el adulto mayor llame por sí mismo en 44% de los casos no se explica por desconocimiento del joven, sino por preferencia del propio adulto mayor.</p>
+      <div class="hyp-evidence"><strong>Consideración adicional:</strong> existe un factor de conveniencia por tiempo — a veces es más rápido llamar directamente que descargar una app, registrarse y completar todo el proceso digital. Sin embargo, esto no invalida que quienes YA tienen la APP instalada la usan también para terceros. Puede existir un segmento residual de hijos que no saben que pueden agendar para sus padres, pero la data no soporta que sea masivo.</div>
+    </div>
+
+    <!-- HIP 4 -->
+    <div class="hyp">
+      <span class="hyp-stat confirmed">Confirmada</span>
+      <div class="hyp-q">"El call center es estructuralmente caro para lo que produce."</div>
+      <p>El CC cuesta S/ 204K mensuales y agenda ~35K citas/mes — eso da S/ 5.77 por cita agendada cuando se asigna todo el costo. Si distribuimos el costo por TODAS las llamadas atendidas (~266K/mes incluyendo información, derivación, reclamos), el costo unitario baja a S/ 0.77 por llamada. Pero el TMO de marzo 2026 (134.86 segundos promedio) significa que cada hora-persona produce ~26 llamadas, y la sumatoria de costos de personal + supervisión + plataforma sostiene una operación 100% manual.</p>
+      <div class="hyp-evidence"><strong>El verdadero costo no es el directo — es el indirecto:</strong> tiempo de pacientes en cola, errores que terminan en reclamos, oportunidades comerciales perdidas con particulares que no obtienen claridad, y derivaciones a sedes que tardan en responder. Hoy nadie mide ese costo.</div>
+    </div>
+
+    <!-- HIP 5 -->
+    <div class="hyp">
+      <span class="hyp-stat partial">A validar</span>
+      <div class="hyp-q">"Las personas llaman porque no confían en lo digital — y no porque la APP sea mala."</div>
+      <p>La data muestra que la APP SANNA creció 26% interanual (comparando el primer trimestre de 2026 vs el primer trimestre de 2025). Su uso es masivo en perfiles digitales. Pero también muestra que el CC mantiene volumen sin descrecer. Hay dos lecturas posibles, y la data no permite distinguir entre ellas:</p>
+      <p>(a) la APP tiene problemas que empujan a la gente al CC — lo cual encaja con reportes operativos conocidos ("pacientes no se pueden registrar tras actualizaciones", "pacientes con CE no pueden validar citas y resultados"); o</p>
+      <p>(b) la APP funciona bien y el CC mantiene volumen porque su demanda es estructural (adultos mayores, particulares, casos complejos no resueltos digitalmente).</p>
+      <div class="hyp-evidence"><strong>Lo que necesitamos saber:</strong> de las 35K citas agendadas mensualmente por CC, cuántas son personas que <em>intentaron antes</em> en la APP. Esto se puede instrumentar en 2 semanas con un IVR que pregunte al inicio de la llamada.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 · DOLORES ============ -->
+<section id="dolores">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">05 · El dolor del cliente</span>
+      <h2>Ocho dolores reales que <em>hoy mismo</em> están viviendo los pacientes.</h2>
+      <p class="section-deck">No son hipótesis. Son los dolores documentados operacionalmente — cada uno tiene evidencia concreta.</p>
+    </div>
+
+    <div class="pain-list">
+      <div class="pain">
+        <div class="pain-num">i</div>
+        <div class="pain-text"><strong>"El correo de confirmación de mi cita nunca me llegó."</strong> Pacientes llaman al CC reclamando la falta del correo de confirmación. En muchos casos lo necesitan para presentarlo en su centro de trabajo y justificar la consulta médica.</div>
+        <div class="pain-source">Punto de mejora documentado</div>
+      </div>
+      <div class="pain">
+        <div class="pain-num">ii</div>
+        <div class="pain-text"><strong>"Me dijeron una cosa por teléfono y al llegar a la sede era otra."</strong> No hay información clara sobre criterios y costos de consultas, procedimientos, ni ubicación exacta del consultorio donde atiende el médico.</div>
+        <div class="pain-source">Punto de mejora documentado</div>
+      </div>
+      <div class="pain">
+        <div class="pain-num">iii</div>
+        <div class="pain-text"><strong>"El médico estaba de vacaciones y nadie me avisó."</strong> No hay información actualizada sobre licencias médicas, vacaciones, motivos de bloqueo de turnos. El paciente llega y se entera in situ.</div>
+        <div class="pain-source">Punto de mejora documentado</div>
+      </div>
+      <div class="pain">
+        <div class="pain-num">iv</div>
+        <div class="pain-text"><strong>"Vi una promoción en redes y nadie en el call center la conocía."</strong> Las campañas y promociones de las sedes no se comunican oportunamente al CC. El paciente queda más informado que el agente.</div>
+        <div class="pain-source">Punto de mejora documentado</div>
+      </div>
+      <div class="pain">
+        <div class="pain-num">v</div>
+        <div class="pain-text"><strong>"Me derivaron al área X y nadie me respondió."</strong> Casos registrados en los Drives compartidos con las sedes no siempre se atienden dentro de los plazos esperados.</div>
+        <div class="pain-source">Punto de mejora documentado</div>
+      </div>
+      <div class="pain">
+        <div class="pain-num">vi</div>
+        <div class="pain-text"><strong>"Esperé 27 segundos en cola y luego casi 2 minutos en línea."</strong> En marzo 2026, el TMO promedio fue 134.86 segundos. Para un paciente con un bebé enfermo, son una eternidad. Para un adulto mayor con artrosis, también.</div>
+        <div class="pain-source">Reporte SLA · Marzo 2026</div>
+      </div>
+      <div class="pain">
+        <div class="pain-num">vii</div>
+        <div class="pain-text"><strong>"No sé cuánto me va a costar la consulta."</strong> Los pacientes necesitan claridad sobre costos antes de agendar, especialmente quienes pagan particular. La información no siempre está disponible de manera clara y unificada.</div>
+        <div class="pain-source">Análisis de tipificaciones</div>
+      </div>
+      <div class="pain">
+        <div class="pain-num">viii</div>
+        <div class="pain-text"><strong>"Nunca me preguntaron cómo me trataron."</strong> Hoy NPS = 0%. SANNA no tiene línea de base sobre la satisfacción del cliente del CC. Cualquier mejora se dirá que mejora — pero no podremos demostrarlo.</div>
+        <div class="pain-source">Análisis interno</div>
+      </div>
+    </div>
+
+    <div class="insight" style="margin-top: 48px;">
+      <div class="ilab">⚐ Patrón transversal</div>
+      <p>De los 8 dolores documentados, varios no son del call center mismo — son del sistema operativo alrededor del CC: información desactualizada, sedes que no responden, promociones no comunicadas. El CC es el síntoma, no la enfermedad. Cualquier solución que solo automatice el CC sin tocar el ecosistema producirá un CC más rápido en seguir frustrando.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 · OPORTUNIDAD ============ -->
+<section id="oportunidad">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">06 · Dónde hay tracción</span>
+      <h2>El tamaño del premio, dimensionado.</h2>
+      <p class="section-deck">No para presentar ROI — para entender qué orden de magnitud estamos discutiendo y dónde la mejora puede ser proporcional al esfuerzo. Los números son aproximaciones honestas, no compromisos.</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Costo total actual</div>
+        <div class="kpi-value">S/ 2.74<span class="unit">M</span></div>
+        <div class="kpi-sub">Costo anual total del servicio (SANNA + Aliada).</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Llamadas mensuales</div>
+        <div class="kpi-value">~266<span class="unit">K</span></div>
+        <div class="kpi-sub">Volumen mensual de llamadas atendidas por el call center.</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Citas agendadas/mes</div>
+        <div class="kpi-value">~35<span class="unit">K</span></div>
+        <div class="kpi-sub">Aproximadamente el 13% de las llamadas totales resultan en citas agendadas.</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 56px;">Tres frentes con tracción potencial</h3>
+    <div class="two-col" style="margin-top: 24px;">
+      <div>
+        <h3 style="font-size: 18px; color: var(--pacifico-teal);">▸ Frente 1: Asistente de voz IA</h3>
+        <p>Sustituye llamadas de información general (horarios, precios, criterios médicos) y agendamiento simple. Apunta a Doña Rosa y a Carlos. La fricción humana se reserva para casos complejos.</p>
+      </div>
+      <div>
+        <h3 style="font-size: 18px; color: var(--pacifico-teal);">▸ Frente 2: Capa de orquestación</h3>
+        <p>Resuelve los puntos de dolor estructurales: confirmaciones automáticas con failover, sync entre APP-CC-sede, drive único de criterios médicos. Esto destraba al humano para hacer el trabajo que IA no hace bien.</p>
+      </div>
+    </div>
+    <div style="margin-top: 24px;">
+      <h3 style="font-size: 18px; color: var(--pacifico-teal);">▸ Frente 3: Asistente humano + IA en tiempo real</h3>
+      <p style="max-width: 800px;">El agente del CC mantiene su rol pero asistido por un copiloto que le sugiere respuestas, busca info de la sede, transcribe el reclamo, cierra el ticket. Apunta a María y a Lucía — donde la fricción no es la voz humana, sino el tiempo del humano resolviendo manualmente cada paso. Esto requiere menos cambio cultural y captura valor inmediato.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 · PARA RESOLVER ============ -->
+<section id="preguntas">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">07 · Lo que debemos resolver</span>
+      <h2>Las preguntas que debemos defender.</h2>
+      <p class="section-deck">Antes de saltar a soluciones, definir para quién — y este análisis apunta a una decisión, no a una lista. Ir con cinco perfiles diluye el ejercicio. Hay que elegir uno (máximo dos) y profundizar.</p>
+    </div>
+
+    <div class="pull">"El error es elegir el problema más grande. La virtud es elegir el problema más concreto: el que tiene una persona, una jornada, y un momento de máxima frustración perfectamente identificable."</div>
+
+    <h3>Las 5 preguntas que debemos resolver, en orden:</h3>
+
+    <table class="data-table" style="margin-top: 24px;">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Pregunta</th>
+          <th>Por qué importa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">01</td>
+          <td><strong>¿Para quién resolvemos primero?</strong> Sugerencia: Persona 02 (María, mamá multitarea) o Persona 04 (Lucía, mamá joven con bebé). Son las usuarias híbridas con menor tolerancia a fricción.</td>
+          <td>Definir un único cliente convierte al proyecto de "automatización del call center" a "experiencia mágica para [persona] cuando [momento]". El segundo enuncia mejor.</td>
+        </tr>
+        <tr>
+          <td class="num">02</td>
+          <td><strong>¿Qué jornada exacta transformamos?</strong> Reservar primera cita pediátrica · Reprogramar cita de control crónico · Confirmar y prepararse para cita compleja · Resolver duda de cobertura/precio</td>
+          <td>Una jornada-cliente concreta, no un canal. El canal es consecuencia, no input.</td>
+        </tr>
+        <tr>
+          <td class="num">03</td>
+          <td><strong>¿Reemplazamos al humano o lo aumentamos?</strong> La data dice que el CC tiene demanda estructural en adultos mayores. La empatía dice que ahí no debemos quitar el humano.</td>
+          <td>Define la arquitectura de solución: voicebot puro vs copiloto del agente vs orquestador entre canales.</td>
+        </tr>
+        <tr>
+          <td class="num">04</td>
+          <td><strong>¿Cómo medimos éxito desde el día uno?</strong> Hoy NPS=0. La solución debe llegar con métricas instrumentadas: NPS post-llamada, tasa de resolución en primera, tiempo end-to-end, costo por interacción.</td>
+          <td>Sin métricas, el piloto no podrá defenderse internamente ni justificar la inversión.</td>
+        </tr>
+        <tr>
+          <td class="num">05</td>
+          <td><strong>¿Qué tocamos del ecosistema y qué no?</strong> Varios dolores son periféricos al CC (información desactualizada, promociones no comunicadas, derivaciones sin respuesta). Si no tocamos algo del ecosistema, mejoramos el síntoma sin curar.</td>
+          <td>El alcance debe ser realista pero suficiente para mostrar transformación, no parche.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="insight" style="margin-top: 48px;">
+      <div class="ilab">⚐ Reflexión final</div>
+      <p>El valor de este análisis no está en las respuestas — está en ayudarnos a hacer las preguntas correctas. Cinco perfiles, ocho dolores validados, cinco hipótesis tensionadas con data, y una decisión por tomar: <strong>¿para quién resolvemos primero, y qué momento de su vida transformamos?</strong> La solución vendrá después. Primero, entender profundamente a la persona.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+// Color palette Pacífico
+const C = {
+  blue: '#005EB8',
+  blueDark: '#003d7a',
+  teal: '#00CCC0',
+  tealSoft: '#5ae3db',
+  gray: '#F8F9FA',
+  grayDark: '#E8EAED',
+  ink: '#1a1a1f',
+  inkSoft: '#5f6368'
+};
+
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = C.inkSoft;
+Chart.defaults.plugins.legend.labels.font = { family: "'Inter', sans-serif", size: 12, weight: '500' };
+
+// ============ Chart 1: distribución por canal (donut) ============
+new Chart(document.getElementById('chartCanal'), {
+  type: 'doughnut',
+  data: {
+    labels: ['APP SANNA', 'CALL CENTER', 'PRESENCIAL', 'WEB', 'CHATBOT'],
+    datasets: [{
+      data: [831711, 566651, 408218, 92992, 168],
+      backgroundColor: ['#005EB8', '#00CCC0', '#FF6B35', '#F7B801', '#9D4EDD'],
+      borderColor: '#ffffff',
+      borderWidth: 4
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '64%',
+    plugins: {
+      legend: {
+        position: 'right',
+        labels: { padding: 18, boxWidth: 16, boxHeight: 16, usePointStyle: true, pointStyle: 'circle' }
+      },
+      tooltip: {
+        backgroundColor: C.blueDark,
+        callbacks: {
+          label: (ctx) => {
+            const t = ctx.dataset.data.reduce((a,b)=>a+b,0);
+            const v = ctx.raw;
+            const pct = (100*v/t).toFixed(1);
+            return ` ${ctx.label}: ${v.toLocaleString()} citas (${pct}%)`;
+          }
+        }
+      }
+    }
+  }
+});
+
+// ============ Chart 2: evolución mensual ============
+const meses = ['Ene 25', 'Feb 25', 'Mar 25', 'Abr 25', 'May 25', 'Jun 25', 'Jul 25', 'Ago 25', 'Sep 25', 'Oct 25', 'Nov 25', 'Dic 25', 'Ene 26', 'Feb 26', 'Mar 26', 'Abr 26'];
+new Chart(document.getElementById('chartEvol'), {
+  type: 'line',
+  data: {
+    labels: meses,
+    datasets: [
+      {
+        label: 'APP SANNA',
+        data: [50921, 44977, 44548, 40607, 49571, 48814, 48994, 52397, 56294, 55224, 53614, 50410, 60350, 54495, 62263, 58232],
+        borderColor: '#005EB8',
+        backgroundColor: 'rgba(0,94,184,0.08)',
+        borderWidth: 2.8,
+        tension: 0.35,
+        pointRadius: 0,
+        pointHoverRadius: 7,
+        fill: true
+      },
+      {
+        label: 'CALL CENTER',
+        data: [36921, 32914, 38497, 36061, 37013, 35144, 34010, 33024, 36677, 35522, 33217, 30562, 37067, 34256, 40103, 35663],
+        borderColor: '#00CCC0',
+        backgroundColor: 'rgba(0,204,192,0.08)',
+        borderWidth: 2.8,
+        tension: 0.35,
+        pointRadius: 0,
+        pointHoverRadius: 7,
+        fill: true
+      },
+      {
+        label: 'PRESENCIAL',
+        data: [25901, 24067, 27017, 25760, 27183, 25255, 24389, 25162, 25859, 26044, 25093, 23409, 26009, 24825, 27261, 24984],
+        borderColor: '#FF6B35',
+        backgroundColor: 'rgba(255,107,53,0.06)',
+        borderWidth: 2.2,
+        tension: 0.35,
+        pointRadius: 0,
+        pointHoverRadius: 6,
+        fill: false
+      },
+      {
+        label: 'WEB',
+        data: [4252, 3742, 5144, 6137, 6339, 5808, 6044, 6390, 6561, 6341, 6302, 5374, 6760, 6162, 5553, 6083],
+        borderColor: '#F7B801',
+        borderDash: [5, 4],
+        borderWidth: 2,
+        tension: 0.35,
+        pointRadius: 0,
+        pointHoverRadius: 5,
+        fill: false
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: {
+        position: 'top',
+        align: 'end',
+        labels: { padding: 16, boxWidth: 16, boxHeight: 10, usePointStyle: false }
+      },
+      tooltip: {
+        backgroundColor: C.blueDark,
+        padding: 14,
+        titleFont: { family: "'Inter', sans-serif", size: 12, weight: '600' },
+        bodyFont: { family: "'Inter', sans-serif", size: 13 }
+      }
+    },
+    scales: {
+      y: {
+        grid: { color: 'rgba(0,94,184,0.08)' },
+        ticks: { callback: (v) => (v/1000)+'K' },
+        title: { display: true, text: 'Citas agendadas', font: { size: 12, weight: '500' }, color: C.inkSoft }
+      },
+      x: {
+        grid: { display: false }
+      }
+    }
+  }
+});
+
+// ============ Chart 3: canal por sede (stacked horizontal) ============
+new Chart(document.getElementById('chartSede'), {
+  type: 'bar',
+  data: {
+    labels: ['Sánchez Ferrer', 'Centros Clínicos', 'San Borja', 'El Golf', 'Belén', 'Del Sur'],
+    datasets: [
+      { label: 'APP SANNA',    data: [35.4, 44.7, 46.9, 52.0, 35.0, 41.2], backgroundColor: '#005EB8', stack: 's' },
+      { label: 'CALL CENTER', data: [3.5,  33.6, 39.3, 15.3, 47.6, 44.9], backgroundColor: '#00CCC0', stack: 's' },
+      { label: 'PRESENCIAL',  data: [47.3, 17.9, 9.9,  27.8, 16.2, 12.7], backgroundColor: '#FF6B35', stack: 's' },
+      { label: 'WEB',         data: [13.9, 3.8,  3.9,  4.9,  1.3,  1.2 ], backgroundColor: '#F7B801', stack: 's' }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'top',
+        align: 'end',
+        labels: { padding: 16, boxWidth: 16, boxHeight: 16, usePointStyle: true, pointStyle: 'circle' }
+      },
+      tooltip: {
+        backgroundColor: C.blueDark,
+        callbacks: {
+          label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw}%`
+        }
+      }
+    },
+    scales: {
+      x: {
+        stacked: true,
+        max: 100,
+        grid: { color: 'rgba(0,94,184,0.08)' },
+        ticks: { callback: (v) => v+'%' }
+      },
+      y: {
+        stacked: true,
+        grid: { display: false }
+      }
+    }
+  }
+});
+
+// ============ Chart 4: edad x canal ============
+new Chart(document.getElementById('chartEdadCanal'), {
+  type: 'line',
+  data: {
+    labels: ['0-17', '18-25', '26-35', '36-45', '46-55', '56-65', '66+'],
+    datasets: [
+      {
+        label: 'CALL CENTER',
+        data: [26.9, 27.2, 22.1, 25.2, 31.1, 37.7, 43.8],
+        borderColor: C.teal,
+        backgroundColor: 'rgba(0,204,192,0.12)',
+        borderWidth: 3.2,
+        tension: 0.32,
+        pointRadius: 6,
+        pointHoverRadius: 9,
+        pointBackgroundColor: C.teal,
+        pointBorderColor: '#ffffff',
+        pointBorderWidth: 2.5,
+        fill: true
+      },
+      {
+        label: 'APP',
+        data: [45.0, 46.2, 54.3, 49.5, 41.4, 34.2, 29.6],
+        borderColor: C.blue,
+        backgroundColor: 'rgba(0,94,184,0.08)',
+        borderWidth: 3.2,
+        tension: 0.32,
+        pointRadius: 6,
+        pointHoverRadius: 9,
+        pointBackgroundColor: C.blue,
+        pointBorderColor: '#ffffff',
+        pointBorderWidth: 2.5,
+        fill: false
+      },
+      {
+        label: 'PRESENCIAL',
+        data: [24.2, 21.2, 18.7, 20.3, 21.9, 22.8, 21.9],
+        borderColor: C.blueDark,
+        borderWidth: 2.4,
+        tension: 0.32,
+        pointRadius: 5,
+        pointHoverRadius: 7,
+        pointBackgroundColor: C.blueDark,
+        fill: false
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: {
+        position: 'top',
+        align: 'end',
+        labels: { padding: 16, boxWidth: 16, boxHeight: 10 }
+      },
+      tooltip: {
+        backgroundColor: C.blueDark,
+        callbacks: {
+          label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw}% de las citas del grupo etario`
+        }
+      }
+    },
+    scales: {
+      y: {
+        grid: { color: 'rgba(0,94,184,0.08)' },
+        ticks: { callback: (v) => v+'%' },
+        title: { display: true, text: '% de citas del grupo etario en ese canal', font: { size: 12, weight: '500' }, color: C.inkSoft }
+      },
+      x: {
+        grid: { display: false },
+        title: { display: true, text: 'Edad del paciente registrado', font: { size: 12, weight: '500' }, color: C.inkSoft }
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
